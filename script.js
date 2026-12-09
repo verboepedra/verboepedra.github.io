@@ -9,19 +9,48 @@
     });
   }
 
-  var brevoFormUrl = "https://a697537a.sibforms.com/serve/MUIFALuT5v1lUdmBJipRq6FOZE5W47WG1PiF6TpVVlc7_2sc0wiMB_jmGrBORQZkVxwGOAELl4j4uUXNf0d998gs2kyb-3eeJW5UahklA4zr6TRr9dHUeWZsjSDorEYtko0BVkv12xRNHRc-CUS45P_53PUrP2cY_F7EQuE_mb2_IQWtmykgAlEGIUUWFd9-lQ4ipNas5XgPmenC7w==";
-  var brevoForm = document.querySelector("[data-brevo-form]");
+  var brevoForm = document.getElementById("circulo-form");
 
   if (brevoForm) {
+    var successFeedback = document.getElementById("feedback");
+    var errorFeedback = document.getElementById("feedback-error");
+    var emailField = brevoForm.querySelector("[name='EMAIL']");
+    var submitButton = brevoForm.querySelector("[type='submit']");
+
+    function showOnly(element) {
+      [successFeedback, errorFeedback].forEach(function (item) {
+        if (item) {
+          item.classList.toggle("is-visible", item === element);
+        }
+      });
+    }
+
     brevoForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      window.open(brevoFormUrl, "_blank", "noopener");
-      var feedback = document.getElementById(brevoForm.getAttribute("data-brevo-form"));
-      if (feedback) {
-        feedback.classList.add("is-visible");
-        feedback.style.display = "block";
+
+      var email = emailField.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        errorFeedback.textContent = "Digite um e-mail válido para participar do Círculo.";
+        showOnly(errorFeedback);
+        emailField.focus();
+        return;
       }
-      brevoForm.reset();
+      emailField.value = email;
+      submitButton.disabled = true;
+
+      fetch(brevoForm.action, {
+        method: "POST",
+        body: new URLSearchParams(new FormData(brevoForm)),
+        mode: "no-cors"
+      })
+        .then(function () {
+          submitButton.disabled = false;
+          showOnly(successFeedback);
+          brevoForm.reset();
+        })
+        .catch(function () {
+          brevoForm.submit();
+        });
     });
   }
 

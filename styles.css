@@ -7,6 +7,7 @@
   --vp-bronze: #8b5e2e;
   --vp-ambar: #c9a35c;
   --vp-sol: #e8c37a;
+  --vp-alerta: #e59a86;
   --vp-marfim: #f0e6cf;
   --vp-marfim-70: rgba(240, 230, 207, 0.72);
   --vp-marfim-55: rgba(240, 230, 207, 0.55);
@@ -283,6 +284,15 @@ a {
   white-space: nowrap;
 }
 
+.circle-form .hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .circle-form input {
   flex: 1;
   min-width: 0;
@@ -326,6 +336,13 @@ a {
   box-shadow: 0 6px 18px rgba(201, 163, 92, 0.3);
 }
 
+.btn-gold:disabled {
+  opacity: 0.65;
+  cursor: default;
+  filter: none;
+  box-shadow: none;
+}
+
 .consent-note {
   font-size: 12px;
   line-height: 1.55;
@@ -353,6 +370,10 @@ a {
 
 .form-feedback.is-visible {
   display: block;
+}
+
+.form-feedback--error {
+  color: var(--vp-alerta);
 }
 
 .site-footer {

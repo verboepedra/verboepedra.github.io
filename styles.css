@@ -326,6 +326,24 @@ a {
   box-shadow: 0 6px 18px rgba(201, 163, 92, 0.3);
 }
 
+.consent-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--vp-marfim-55);
+  max-width: 52ch;
+  margin: 14px auto 0;
+}
+
+.consent-note a {
+  color: var(--vp-marfim-70);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent-note a:hover {
+  color: var(--vp-sol);
+}
+
 .form-feedback {
   display: none;
   margin-top: 14px;

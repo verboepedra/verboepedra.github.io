@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verbo e Pedra — A Sabedoria do Espírito Através do Tempo</title>
+  <meta name="description" content="Arquivo vivo de filosofia, estoicismo e tradição bíblica sem dogmas. Reflexões diárias para firmeza moral, clareza mental e paz interior." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vp-noite: #07090d;
+      --vp-noite-card: rgba(15, 19, 27, 0.85);
+      --vp-pedra: #6b6258;
+      --vp-bronze: #8b5e2e;
+      --vp-ambar: #d4a665;
+      --vp-marfim: #e8d9bf;
+      --vp-sol: #f4cb83;
+      --vp-borda: rgba(212, 166, 101, 0.28);
+      --vp-borda-forte: rgba(212, 166, 101, 0.65);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--vp-noite);
+      background-image: 
+        radial-gradient(circle at 50% 12%, rgba(244, 203, 131, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(139, 94, 46, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #07090d 0%, #0d1117 50%, #06070a 100%);
+      color: var(--vp-marfim);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Contêiner principal com moldura canônica */
+    .site-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Moldura ornamental sutil */
+    .monument-frame {
+      border: 1px solid var(--vp-borda);
+      background: rgba(11, 14, 20, 0.72);
+      backdrop-filter: blur(12px);
+      border-radius: 8px;
+      padding: 48px 32px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .corner-acc {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--vp-sol);
+      border-style: solid;
+      opacity: 0.75;
+    }
+    .c-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .c-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+    .c-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+    .c-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    /* Header & Hero */
+    header.hero {
+      text-align: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--vp-borda);
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: var(--vp-ambar);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .crest-svg {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 0 20px rgba(244, 203, 131, 0.22));
+    }
+    h1.brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(34px, 6vw, 56px);
+      font-weight: 800;
+      letter-spacing: 8px;
+      color: var(--vp-marfim);
+      text-shadow: 0 4px 25px rgba(244, 203, 131, 0.2);
+      margin-bottom: 8px;
+    }
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 3.5vw, 28px);
+      font-style: italic;
+      color: var(--vp-sol);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .lead-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.5vw, 22px);
+      color: rgba(232, 217, 191, 0.88);
+      max-width: 720px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* Redes Sociais / Hub de Canais */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .channel-card {
+      background: var(--vp-noite-card);
+      border: 1px solid var(--vp-borda);
+      border-radius: 6px;
+      padding: 18px 16px;
+      text-decoration: none;
+      color: var(--vp-marfim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    .channel-card:hover {
+      border-color: var(--vp-sol);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(244, 203, 131, 0.12);
+    }
+    .channel-icon {
+      font-size: 24px;
+      color: var(--vp-sol);
+    }
+    .channel-name {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .channel-meta {
+      font-size: 12px;
+      color: var(--vp-pedra);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Seção Reflexão Canônica Diária */
+    section.daily-reflection {
+      margin: 48px 0;
+      padding: 36px 28px;
+      background: rgba(18, 23, 33, 0.65);
+      border: 1px solid var(--vp-borda);
+      border-left: 4px solid var(--vp-ambar);
+      border-radius: 6px;
+      text-align: center;
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--vp-ambar);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .reflection-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3.8vw, 30px);
+      font-style: italic;
+      color: var(--vp-sol);
+      line-height: 1.45;
+      max-width: 800px;
+      margin: 0 auto 16px;
+    }
+    .reflection-author {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--vp-marfim);
+      text-transform: uppercase;
+    }
+
+    /* Grade dos Três Pilares Diários */
+    .cadence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 48px 0;
+    }
+    .cadence-card {
+      background: var(--vp-noite-card);
+      border: 1px solid var(--vp-borda);
+      border-radius: 6px;
+      padding: 24px 20px;
+      text-align: left;
+    }
+    .cadence-time {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--vp-sol);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .cadence-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--vp-marfim);
+      margin-bottom: 8px;
+    }
+    .cadence-desc {
+      font-size: 14px;
+      color: rgba(232, 217, 191, 0.78);
+      line-height: 1.55;
+    }
+
+    /* Newsletter Lead Capture */
+    section.newsletter {
+      background: linear-gradient(180deg, rgba(212, 166, 101, 0.08) 0%, rgba(11, 14, 20, 0.9) 100%);
+      border: 1px solid var(--vp-borda-forte);
+      border-radius: 8px;
+      padding: 44px 28px;
+      text-align: center;
+      margin: 48px 0;
+    }
+    .newsletter h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: 3px;
+      color: var(--vp-marfim);
+      margin-bottom: 12px;
+    }
+    .newsletter p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      color: rgba(232, 217, 191, 0.85);
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1 1 280px;
+      background: rgba(7, 9, 13, 0.85);
+      border: 1px solid var(--vp-borda);
+      border-radius: 4px;
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--vp-marfim);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input:focus {
+      border-color: var(--vp-sol);
+    }
+    .newsletter-btn {
+      background: linear-gradient(135deg, #d4a665 0%, #b8863f 100%);
+      color: #0b0e14;
+      border: none;
+      border-radius: 4px;
+      padding: 14px 28px;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .newsletter-btn:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 4px 20px rgba(212, 166, 101, 0.4);
+    }
+    .form-feedback {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--vp-sol);
+      display: none;
+    }
+
+    /* Footer Legal */
+    footer.site-footer {
+      text-align: center;
+      padding-top: 36px;
+      border-top: 1px solid var(--vp-borda);
+      font-size: 13px;
+      color: rgba(232, 217, 191, 0.65);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+    .footer-links a {
+      color: var(--vp-sol);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="site-wrapper">
+    <div class="monument-frame">
+      <div class="corner-acc c-tl"></div>
+      <div class="corner-acc c-tr"></div>
+      <div class="corner-acc c-bl"></div>
+      <div class="corner-acc c-br"></div>
+
+      <!-- HERO HEADER -->
+      <header class="hero">
+        <div class="kicker">ARQUIVO VIVO // SABEDORIA ETERNA</div>
+        <svg class="crest-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660">
+          <g fill="none" stroke="#D4A665" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M205 490V278C205 160 291 92 400 92S595 160 595 278V490" stroke-width="15"/>
+            <path d="M240 485V282M560 485V282M198 278h80M522 278h80" stroke-width="12"/>
+            <path d="M256 492q82-48 144 4q62-52 144-4v77q-80-28-144 26q-64-54-144-26z" stroke-width="13"/>
+            <path d="M400 153v190M310 248h180M337 185l126 126M463 185L337 311" stroke-width="7"/>
+          </g>
+          <circle cx="400" cy="248" r="14" fill="#F4CB83"/>
+        </svg>
+
+        <h1 class="brand-title">VERBO E PEDRA</h1>
+        <div class="tagline">"A sabedoria do espírito através do tempo."</div>
+        <p class="lead-text">
+          Um refúgio de sobriedade e reflexão profunda. Conectando as perguntas humanas contemporâneas à sabedoria milenar do estoicismo e da tradição bíblica — sem dogmas e sem ruído.
+        </p>
+
+        <!-- CANAIS OFICIAIS -->
+        <div class="channels-grid">
+          <a href="https://www.youtube.com/@verboepedra" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">▶</div>
+            <div class="channel-name">YouTube</div>
+            <div class="channel-meta">Canal Principal • Shorts & Edições</div>
+          </a>
+          <a href="https://www.instagram.com/verboepedra" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">◈</div>
+            <div class="channel-name">Instagram</div>
+            <div class="channel-meta">Reels & Carrosséis Diários</div>
+          </a>
+          <a href="https://www.tiktok.com/@verboepedra" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">◆</div>
+            <div class="channel-name">TikTok</div>
+            <div class="channel-meta">Vídeos Curtos & Reflexões</div>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596851272775" target="_blank" rel="noopener" class="channel-card">
+            <div class="channel-icon">f</div>
+            <div class="channel-name">Facebook</div>
+            <div class="channel-meta">Página Oficial & Comunidade</div>
+          </a>
+        </div>
+      </header>
+
+      <!-- REFLEXÃO DIÁRIA -->
+      <section class="daily-reflection">
+        <div class="section-kicker">REFLEXÃO DO DIA // PROVÉRBIOS 25:28 & SÊNECA</div>
+        <div class="reflection-quote">
+          "Como cidade derrubada e sem muros é o homem que não domina o próprio espírito. Quem te tira do eixo, governa a sua paz."
+        </div>
+        <div class="reflection-author">
+          Arquivo Vivo • Verbo e Pedra
+        </div>
+      </section>
+
+      <!-- CADÊNCIA CANÔNICA EM 3 PILARES -->
+      <div class="cadence-grid">
+        <div class="cadence-card">
+          <div class="cadence-time">🌅 06H00 BRT</div>
+          <div class="cadence-title">FIRMEZA</div>
+          <div class="cadence-desc">
+            Blindagem mental logo ao acordar. Foco, propósito e preparação do espírito para as provações do dia.
+          </div>
+        </div>
+        <div class="cadence-card">
+          <div class="cadence-time">☀️ 12H00 BRT</div>
+          <div class="cadence-title">RAÍZES</div>
+          <div class="cadence-desc">
+            Domínio próprio no ápice das exigências cotidianas. Sabedoria prática e equilíbrio diante do caos externo.
+          </div>
+        </div>
+        <div class="cadence-card">
+          <div class="cadence-time">🌙 20H00 BRT</div>
+          <div class="cadence-title">PAZ</div>
+          <div class="cadence-desc">
+            Desaceleração noturna e repouso restaurador. Deixar o passado no passado e entregar a mente ao descanso.
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWSLETTER / CÍRCULO VERBO E PEDRA -->
+      <section class="newsletter">
+        <h2>O Círculo Verbo e Pedra</h2>
+        <p>
+          Receba uma carta matinal curta com sabedoria estoica e bíblica comentada, direto no seu e-mail às 06h00.
+        </p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('fb-msg').style.display='block'; this.reset();">
+          <input type="email" required placeholder="Seu melhor e-mail institucional ou pessoal" class="newsletter-input" />
+          <button type="submit" class="newsletter-btn">Entrar no Círculo</button>
+        </form>
+        <div id="fb-msg" class="form-feedback">
+          ✓ Bem-vindo ao Círculo Verbo e Pedra. Sua carta inaugural será enviada ao amanhecer.
+        </div>
+      </section>
+
+      <!-- FOOTER LEGAL -->
+      <footer class="site-footer">
+        <div class="footer-links">
+          <a href="terms.html">Termos de Uso</a>
+          <span>•</span>
+          <a href="privacy.html">Política de Privacidade</a>
+          <span>•</span>
+          <a href="deletion.html">Instruções de Exclusão de Dados</a>
+        </div>
+        <p>© 2026 Verbo e Pedra Studio. "A sabedoria do espírito através do tempo."</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

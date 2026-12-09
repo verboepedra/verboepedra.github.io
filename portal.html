@@ -8,40 +8,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
     :root {
-      --vp-noite: #07090d;
       --vp-noite-card: rgba(15, 19, 27, 0.85);
-      --vp-pedra: #6b6258;
-      --vp-bronze: #8b5e2e;
-      --vp-ambar: #d4a665;
-      --vp-marfim: #e8d9bf;
-      --vp-sol: #f4cb83;
-      --vp-borda: rgba(212, 166, 101, 0.28);
-      --vp-borda-forte: rgba(212, 166, 101, 0.65);
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background-color: var(--vp-noite);
-      background-image: 
+      background-image:
         radial-gradient(circle at 50% 12%, rgba(244, 203, 131, 0.08) 0%, transparent 55%),
         radial-gradient(circle at 85% 75%, rgba(139, 94, 46, 0.06) 0%, transparent 50%),
         linear-gradient(180deg, #07090d 0%, #0d1117 50%, #06070a 100%);
-      color: var(--vp-marfim);
-      font-family: 'Inter', sans-serif;
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Contêiner principal com moldura canônica */
     .site-wrapper {
       max-width: 1040px;
       margin: 0 auto;
       padding: 32px 20px 80px;
     }
 
-    /* Moldura ornamental sutil */
     .monument-frame {
       border: 1px solid var(--vp-borda);
       background: rgba(11, 14, 20, 0.72);
@@ -64,7 +51,6 @@
     .c-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
     .c-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-    /* Header & Hero */
     header.hero {
       text-align: center;
       padding-bottom: 40px;
@@ -110,7 +96,6 @@
       line-height: 1.6;
     }
 
-    /* Redes Sociais / Hub de Canais */
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -153,7 +138,6 @@
       letter-spacing: 1px;
     }
 
-    /* Seção Reflexão Canônica Diária */
     section.daily-reflection {
       margin: 48px 0;
       padding: 36px 28px;
@@ -188,7 +172,6 @@
       text-transform: uppercase;
     }
 
-    /* Grade dos Três Pilares Diários */
     .cadence-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -223,7 +206,6 @@
       line-height: 1.55;
     }
 
-    /* Newsletter Lead Capture */
     section.newsletter {
       background: linear-gradient(180deg, rgba(212, 166, 101, 0.08) 0%, rgba(11, 14, 20, 0.9) 100%);
       border: 1px solid var(--vp-borda-forte);
@@ -294,7 +276,6 @@
       display: none;
     }
 
-    /* Footer Legal */
     footer.site-footer {
       text-align: center;
       padding-top: 36px;
@@ -328,7 +309,6 @@
       <div class="corner-acc c-bl"></div>
       <div class="corner-acc c-br"></div>
 
-      <!-- HERO HEADER -->
       <header class="hero">
         <div class="kicker">ARQUIVO VIVO // SABEDORIA ETERNA</div>
         <svg class="crest-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660">
@@ -347,24 +327,23 @@
           Um refúgio de sobriedade e reflexão profunda. Conectando as perguntas humanas contemporâneas à sabedoria milenar do estoicismo e da tradição bíblica — sem dogmas e sem ruído.
         </p>
 
-        <!-- CANAIS OFICIAIS -->
         <div class="channels-grid">
-          <a href="https://www.youtube.com/@verboepedra" target="_blank" rel="noopener" class="channel-card">
+          <a href="https://www.youtube.com/@verboepedra" target="_blank" rel="noopener noreferrer" class="channel-card">
             <div class="channel-icon">▶</div>
             <div class="channel-name">YouTube</div>
             <div class="channel-meta">Canal Principal • Shorts & Edições</div>
           </a>
-          <a href="https://www.instagram.com/verboepedra" target="_blank" rel="noopener" class="channel-card">
+          <a href="https://www.instagram.com/verboepedra" target="_blank" rel="noopener noreferrer" class="channel-card">
             <div class="channel-icon">◈</div>
             <div class="channel-name">Instagram</div>
             <div class="channel-meta">Reels & Carrosséis Diários</div>
           </a>
-          <a href="https://www.tiktok.com/@verboepedra" target="_blank" rel="noopener" class="channel-card">
+          <a href="https://www.tiktok.com/@verboepedra" target="_blank" rel="noopener noreferrer" class="channel-card">
             <div class="channel-icon">◆</div>
             <div class="channel-name">TikTok</div>
             <div class="channel-meta">Vídeos Curtos & Reflexões</div>
           </a>
-          <a href="https://www.facebook.com/profile.php?id=61596851272775" target="_blank" rel="noopener" class="channel-card">
+          <a href="https://www.facebook.com/profile.php?id=61596851272775" target="_blank" rel="noopener noreferrer" class="channel-card">
             <div class="channel-icon">f</div>
             <div class="channel-name">Facebook</div>
             <div class="channel-meta">Página Oficial & Comunidade</div>
@@ -372,7 +351,6 @@
         </div>
       </header>
 
-      <!-- REFLEXÃO DIÁRIA -->
       <section class="daily-reflection">
         <div class="section-kicker">REFLEXÃO DO DIA // PROVÉRBIOS 25:28 & SÊNECA</div>
         <div class="reflection-quote">
@@ -383,7 +361,6 @@
         </div>
       </section>
 
-      <!-- CADÊNCIA CANÔNICA EM 3 PILARES -->
       <div class="cadence-grid">
         <div class="cadence-card">
           <div class="cadence-time">🌅 06H00 BRT</div>
@@ -408,13 +385,12 @@
         </div>
       </div>
 
-      <!-- NEWSLETTER / CÍRCULO VERBO E PEDRA -->
       <section class="newsletter">
         <h2>O Círculo Verbo e Pedra</h2>
         <p>
           Receba uma carta matinal curta com sabedoria estoica e bíblica comentada, direto no seu e-mail às 06h00.
         </p>
-        <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('fb-msg').style.display='block'; this.reset();">
+        <form class="newsletter-form" data-feedback-form="fb-msg">
           <input type="email" required placeholder="Seu melhor e-mail institucional ou pessoal" class="newsletter-input" />
           <button type="submit" class="newsletter-btn">Entrar no Círculo</button>
         </form>
@@ -423,7 +399,6 @@
         </div>
       </section>
 
-      <!-- FOOTER LEGAL -->
       <footer class="site-footer">
         <div class="footer-links">
           <a href="terms.html">Termos de Uso</a>
@@ -436,5 +411,6 @@
       </footer>
     </div>
   </div>
+  <script src="script.js"></script>
 </body>
 </html>
